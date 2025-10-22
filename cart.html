@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart | BUYit</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="1"></div>
+  <script>
+    load("header.html");
+    function load(url) {
+      var req = new XMLHttpRequest();
+      req.open("GET", url, false);
+      req.send(null);
+      document.getElementById(1).innerHTML = req.responseText;
+    }
+  </script>
+
+  <div id="cartMainContainer">
+    <h1>Checkout</h1>
+    <div class="payment-dropdown">
+      <button class="payment-btn">Select Payment Method</button>
+      <div class="payment-dropdown-content">
+        <div class="payment-option" onclick="selectPaymentMethod('Credit Card')">Credit Card</div>
+        <div class="payment-option" onclick="selectPaymentMethod('Debit Card')">Debit Card</div>
+        <div class="payment-option" onclick="selectPaymentMethod('PayPal')">PayPal</div>
+        <div class="payment-option" onclick="selectPaymentMethod('Cash on Delivery')">Cash on Delivery</div>
+      </div>
+    </div>
+    <span id="selectedMethod">No payment method selected</span>
+  </div>
+
+  <script>
+    function selectPaymentMethod(method) {
+      document.getElementById("selectedMethod").textContent = method;
+    }
+  </script>
+
+  <div id="4"></div>
+  <script>
+    load("footer.html");
+    function load(url) {
+      var req = new XMLHttpRequest();
+      req.open("GET", url, false);
+      req.send(null);
+      document.getElementById(4).innerHTML = req.responseText;
+    }
+  </script>
+
+</body>
+</html>

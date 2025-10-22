@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User | BUYit</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="1"></div>
+  <script>
+    load("header.html");
+    function load(url) {
+      var req = new XMLHttpRequest();
+      req.open("GET", url, false);
+      req.send(null);
+      document.getElementById(1).innerHTML = req.responseText;
+    }
+  </script>
+
+  <div class="content">
+    <h1>Welcome, <span id="name">Guest</span></h1>
+    <button id="logoutButton">Logout</button>
+  </div>
+
+  <div id="4"></div>
+  <script>
+    load("footer.html");
+    function load(url) {
+      var req = new XMLHttpRequest();
+      req.open("GET", url, false);
+      req.send(null);
+      document.getElementById(4).innerHTML = req.responseText;
+    }
+  </script>
+
+</body>
+</html>
